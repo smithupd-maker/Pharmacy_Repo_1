@@ -1,0 +1,207 @@
+{
+	"info": {
+		"_postman_id": "a57535db-aac7-4bb9-97e3-f51f852536f6",
+		"name": "Pharmacy_GTS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40872364"
+	},
+	"item": [
+		{
+			"name": "Get cart/order details for ID 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"User ID is 2\", function () {\r",
+							"pm.expect(response.userId).to.equal(2);\r",
+							"});\r",
+							"pm.test(\"Returned all user Ids\", function ()\r",
+							"{\r",
+							"console.log(\"Returned User ID:\", response.userId);\r",
+							"});\r",
+							"pm.test(\"User ID is correct\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response.userId).to.eql(2);\r",
+							"});\r",
+							"console.log(\"userId:\", typeof response.userId);\r",
+							"pm.test(\"DataTypeCheck-userId is a number\", function () {\r",
+							"pm.expect(typeof response.userId).to.eql(\"number\");\r",
+							"});\r",
+							"pm.test(\"Products count matches totalProducts\", function () {\r",
+							"pm.expect(response.products.length)\r",
+							".to.equal(response.totalProducts);\r",
+							"});\r",
+							"pm.test(\"All products contain required fields\", function () {\r",
+							"response.products.forEach(product => {\r",
+							"pm.expect(product).to.have.property(\"id\");\r",
+							"pm.expect(product).to.have.property(\"title\");\r",
+							"pm.expect(product).to.have.property(\"price\");\r",
+							"pm.expect(product).to.have.property(\"quantity\");\r",
+							"pm.expect(product).to.have.property(\"thumbnail\");\r",
+							"});\r",
+							"});\r",
+							"pm.test(\"Total quantity is correct\", function () {\r",
+							"let calculatedQty = 0;\r",
+							"response.products.forEach(product => {\r",
+							"calculatedQty += product.quantity;\r",
+							"});\r",
+							"pm.expect(calculatedQty)\r",
+							".to.equal(response.totalQuantity);\r",
+							"});\r",
+							"pm.test(\"Total amount is correct\", function () {\r",
+							"    let calculatedTotal = 0;\r",
+							"\r",
+							"    response.products.forEach(product => {\r",
+							"        calculatedTotal += product.total;\r",
+							"    });\r",
+							"\r",
+							"    pm.expect(calculatedTotal)\r",
+							"        .to.equal(response.total);\r",
+							"});\r",
+							"pm.test(\"Product titles are not empty\", function () {\r",
+							"    response.products.forEach(product => {\r",
+							"        pm.expect(product.title).to.not.be.empty;\r",
+							"    });\r",
+							"});\r",
+							"pm.test(\"Thumbnail contains valid URL\", function () {\r",
+							"    response.products.forEach(product => {\r",
+							"        pm.expect(product.thumbnail)\r",
+							"            .to.match(/^https?:\\/\\/.+/);\r",
+							"    });\r",
+							"});\r",
+							"pm.test(\"Cart response validation\", function () {\r",
+							"\r",
+							"    pm.expect(response.id).to.be.a(\"number\");\r",
+							"    pm.expect(response.userId).to.equal(2);\r",
+							"    pm.expect(response.products).to.be.an(\"array\");\r",
+							"\r",
+							"    let qty = 0;\r",
+							"    let total = 0;\r",
+							"\r",
+							"    response.products.forEach(product => {\r",
+							"\r",
+							"        pm.expect(product.id).to.be.a(\"number\");\r",
+							"        pm.expect(product.title).to.be.a(\"string\").and.not.empty;\r",
+							"        pm.expect(product.price).to.be.a(\"number\");\r",
+							"        pm.expect(product.quantity).to.be.a(\"number\");\r",
+							"        pm.expect(product.total).to.be.a(\"number\");\r",
+							"\r",
+							"        // Validate product total\r",
+							"        pm.expect(product.total)\r",
+							"            .to.equal(product.price * product.quantity);\r",
+							"\r",
+							"        qty += product.quantity;\r",
+							"        total += product.total;\r",
+							"    });\r",
+							"\r",
+							"    // Validate total quantity\r",
+							"    pm.expect(qty).to.equal(response.totalQuantity);\r",
+							"\r",
+							"    // Validate total number of products\r",
+							"    pm.expect(response.products.length)\r",
+							"        .to.equal(response.totalProducts);\r",
+							"\r",
+							"    // Validate overall cart total\r",
+							"    pm.expect(total).to.equal(response.total);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Basic WkdFd1l6QmlZak10TmpWa015MDBNVGswTFRnNVkyRXROVGN4WXpFd09UZG1ORFE0OjcyNXViOWIwcmk5dnFnbGhjZ3N3aHV4aWE4cHYzaDk2dnhtNXo4dHg4cmQybXYzancydzl4ZHRmMmwyYTB2NGphbnA3b2hndWk5a3BubmNlZW5ibjdvMm5yYWp6bXRmbXlteQ==",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "refresh_token",
+							"type": "text"
+						},
+						{
+							"key": "refresh_token",
+							"value": "a9r7tr2hllblx4l659nr5di3p6mkj59er52gs35ycfpqrspguudmoiwc1d2b0s60ijngmrly6eae4n6qqptuhciw5geynmla073",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://dummyjson.com/carts/2",
+					"protocol": "https",
+					"host": [
+						"dummyjson",
+						"com"
+					],
+					"path": [
+						"carts",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Product #1",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJ0eXAiOiJhdCtKV1QiLCJhbGciOiJSUzUxMiJ9.eyJzdWIiOiI4MzdiYzllY2Q3MTkxMDFmZjU3NmViMDdlOWFjMDAwMCIsImV4cCI6MTczODI1MDAzOSwiaWF0IjoxNzM4MjM1NjM5LCJhdWQiOiJodHRwczovL2ltcGwtc2VydmljZXMxLndkMTIubXl3b3JrZGF5LmNvbS9jY3gvIiwianRpIjoiTVRFM05XMWxZM052TlcwMWJUWnNjV2RzTXpSemF6aDFkR0Z4WlhWMmRXVjBNRGg2YXpNM1pXMHdPV1ExZEhWa1kyUTVZWFF5TmpOek5UVmlNR0UxTVhWemFHUnBlbUpuYTNaNGNtNXRaalI1TUdrMGJYRm9jMjluTW5GcmEyUmtPV0prYmk0NE1EaGtaVEZtWmkweE16STVMVFJqWmpRdFlUVTJOeTAwT0dOalpUazVOMkpsTnpVPSIsImlzcyI6Imh0dHBzOi8vaW1wbC1zZXJ2aWNlczEud2QxMi5teXdvcmtkYXkuY29tL2NjeC9hcGkvdjEvdXN0X2RwdDEiLCJzY29wZSI6Im9hdXRoIiwiZW52IjoiV0QxMi1JTVBMIiwidGVuYW50IjoidXN0X2RwdDEiLCJjbGllbnRfaWQiOiJaR0V3WXpCaVlqTXROalZrTXkwME1UazBMVGc1WTJFdE5UY3hZekV3T1RkbU5EUTQiLCJhdXRoX3RpbWUiOm51bGwsImFjdCI6eyJzdWIiOiIifX0.eejJHWRCV2A1EMDfaYdiE3shrstVMaaAqoFiSqso7d3wMONFTCHP4s-G-J5LnajrX38netXi4VBzbzz4g2iVCJCYGJwP2iaFkLE4PyOuM1I1y3F-OeY1-XYvA3jana3Va2KuyNlUaH8ZPQJdCzT8pYCfJXzIYIqaB2JlQNuX7hQ9grkKRAAV-pp374f3B4iohLgBA5ClC2JDGUrA4dCYUnoI3DfNaTObf-XqMS2nyfAJcItlrduLa8XFKNr-WY1wLZVyh9xrwJ5ELVtgvauHdT6TUXYxMhpgRg-wJPyhB0EQEYp7No3qxV4aqtbop2B7PAm8gUseUmCNpHaI_kgwgw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "impl-services1.wd12.myworkday.com/ccx/service/customreport2/ust_dpt1/ISU_INT01_Experian/INT001_Experian_Employer_Info?format=json",
+					"host": [
+						"impl-services1",
+						"wd12",
+						"myworkday",
+						"com"
+					],
+					"path": [
+						"ccx",
+						"service",
+						"customreport2",
+						"ust_dpt1",
+						"ISU_INT01_Experian",
+						"INT001_Experian_Employer_Info"
+					],
+					"query": [
+						{
+							"key": "format",
+							"value": "json"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
